@@ -399,10 +399,6 @@ void MainWindow::PaintTitleBar(Graphics& g, float w, bool recordHits) {
     g.DrawRoundRect(langRc, 4.0f, Color::Lerp(kHairline, kHairlineHi, lt), 1.0f);
     g.DrawText(lang_ == Lang::Tr ? L"TR" : L"EN", langRc, kBrass, 10.5f, Weight::Bold, Align::Center, VAlign::Center, true);
     AddHit(recordHits, "lang", langRc);
-
-    // Subtle monitor refresh rate readout (e.g., "144 Hz")
-    std::wstring hzTxt = std::to_wstring((int)(RefreshHz() + 0.5f)) + L" Hz";
-    g.DrawText(hzTxt, {langRc.x - 66.0f, 9.0f, 56.0f, 24.0f}, kTextDim, 10.0f, Weight::Medium, Align::Right, VAlign::Center, true);
 }
 
 void MainWindow::PaintCommandStrip(Graphics& g, Rect area, bool recordHits) {
@@ -803,9 +799,9 @@ void MainWindow::PaintQuickTour(Graphics& g, float w, float h, bool recordHits) 
                       L"Close apps cleanly with WM_CLOSE first to protect unsaved work, or Force Kill frozen processes. Critical Windows processes are always locked against termination.");
             break;
         default:
-            title = Tr(L"04 / 04  —  Ekran Hz Uyumlu & Headless CLI", L"04 / 04  —  Monitor-Hz Smooth & Headless CLI");
-            body = Tr(L"Animasyonlar ekran tazeleme hızınıza (60–360 Hz) otomatik uyum sağlar. Üst çubuktan TR/EN ve ölçeği ayarlayabilir, scriptlerde --check / --unlock kullanabilirsiniz.",
-                      L"All animations automatically adapt to your monitor's refresh rate (60–360 Hz) and drop to 0% CPU when idle. Use --check and --unlock for automation scripts.");
+            title = Tr(L"04 / 04  —  Dil, Ölçekleme & Headless CLI", L"04 / 04  —  Language, Scaling & Headless CLI");
+            body = Tr(L"Üst çubuktan TR/EN dilini ve arayüz ölçeğini (%80–%130) anında değiştirebilirsiniz. Otomasyon scriptlerinde --check ve --unlock parametreleriyle arayüzsüz çalışır.",
+                      L"Switch TR/EN language and 80%–130% UI scale live from the top bar. Run LATCH headlessly in automation scripts with --check and --unlock.");
             break;
     }
 

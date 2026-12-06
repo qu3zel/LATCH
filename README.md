@@ -35,7 +35,7 @@ Windows won't tell you **which** process holds the lock, especially inside neste
 - **Post-Unlock File Actions:** Move the unlocked file/folder safely to the **Windows Recycle Bin** (`FOF_ALLOWUNDO`) or **Delete Permanently** (with drive-root protection and confirmation).
 - **One-Click Explorer Right-Click Menu (No Admin Needed):** Registers directly under `HKCU\Software\Classes\*\shell\LATCH` and `Directory\shell\LATCH` so you can right-click any stubborn file or folder in File Explorer.
 - **Drag & Drop + Live Watch:** Drop files/folders directly onto the window, browse recent targets, and watch locks disappear in real time with 1.5s auto-refresh.
-- **Swiss Machined Direct2D UI & Monitor-Hz Smoothness:** Warm charcoal tungsten & signal vermilion precision engineering workbench (full-width target path well, structured monospace PID/RAM process ledger, grounded bottom action dock), Per-Monitor V2 DPI scaling (**80%–130%**), instant **Turkish / English (`TR`/`EN`)** toggle, true **DWM VSync monitor-Hz synced animations** (adapting automatically to 60–360 Hz displays and idling at 0% CPU), custom modal dialogs, and a 4-step interactive Quick Tour (`?`).
+- **Swiss Machined Direct2D UI:** Warm charcoal tungsten & signal vermilion precision engineering workbench (full-width target path well, structured monospace PID/RAM process ledger, grounded bottom action dock), Per-Monitor V2 DPI scaling (**80%–130%**), instant **Turkish / English (`TR`/`EN`)** toggle, DWM VSync-paced animations (0% CPU when idle), custom modal dialogs, and a 4-step interactive Quick Tour (`?`).
 - **Scriptable Headless CLI:**
   ```powershell
   LATCH.exe "C:\path\to\locked_file.zip"    # Open GUI directly on target
