@@ -1,0 +1,3 @@
+// LATCH application icon resource (MinGW links default-manifest.o automatically)
+LANGUAGE 0, 0
+1 ICON "latch.ico"
