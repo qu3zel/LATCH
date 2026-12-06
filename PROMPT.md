@@ -31,12 +31,10 @@ Bu doküman, **LATCH** (Native Windows File Lock Inspector & Unlocker) uygulamas
 >    - Sıfır bağımlılıklı UTF-8 JSON ayrıştırıcı/yazıcı (tam Türkçe karakter desteği + taşma korumalı `AsInt`).
 >    - `%LOCALAPPDATA%\LATCH\settings.json`: Dil (`auto`/`tr`/`en`), UI ölçeği (`0.80`–`1.30`, `NaN`/`Inf` korumalı), canlı izleme, ilk tur durumu ve son 8 hedef yolu.
 >
-> ### 3. Tasarım & Direct2D Arayüz (`src/ui/`)
-> - **Estetik Kimlik — *Noir Forge / Amber Steel*:** Koyu obsidyen yüzeyler (`#0B0D12` / `#141822` / `#181D29`), sıcak dövme kehribar vurgusu (`#F59E0B` / `#FBBF24`), zümrüt güvenli durum (`#22C55E`) ve kırmızı tehlike uyarısı (`#EF4444`).
-> - **Çerçevesiz DPI-Farkında Pencere (`FramelessWindow`):** Per-Monitor V2 DPI, DWM karanlık mod + yuvarlatılmış köşeler, `DragAcceptFiles` ile doğrudan sürükle-bırak, `WM_CAPTURECHANGED` koruması, `WM_DESTROY` içinde modal owner geri açma.
-> - **Üst Başlık Çubuğu:** Özel çizilmiş geometrik kilit amblemi, `TR/EN` canlı dil geçişi, `- / 100% / +` canlı UI ölçekleme, `?` hızlı tur butonu, pencere kontrolleri.
-> - **Sol Ray:** Dosya Seç / Klasör Tara butonları, Canlı İzleme (1.5s otomatik yenileme) anahtarı, Explorer Sağ Tık Menüsü (HKCU) anahtarı ve tıklanabilir Son Hedefler listesi.
-> - **Ana Alan:** Hedef yokken etkileşimli Sürükle-Bırak alanı; hedef seçildiğinde durum rozetli hedef özet kartı, bağlamsal aksiyon çubuğu (`Yenile`, `Tümünü Güvenle Kapat`, `Geri Dönüşüme Taşı`, `Kalıcı Sil`, `Konumu Aç`) ve gerçek `.exe` ikonlarını (`ExtractIconExW` → WIC `CreateBitmapFromHICON`) gösteren kaydırılabilir işlem kartları.
+> ### 3. Tasarım, Ekran-Hz Uyumlu Animasyonlar & Direct2D Arayüz (`src/ui/`)
+> - **Özgün Estetik Kimlik — *Swiss Machined Tool / Precision Caliper*:** Klişe AI koyu lacivert/neon tasarım yerine sıcak karbon-tungsten ve fırçalanmış grafit yüzeyler (`#141312` / `#1B1A18` / `#100F0E`), 1px keskin ayraçlar (`#2C2925`), kemik-fildişi tipografi (`#EDE9E2`), endüstriyel sinyal kırmızısı (`#E04F2E`), oksit adaçayı (`#4AA36E`) ve pirinç vurgusu (`#C99A49`).
+> - **Ekran Tazeleme Hızına (60–360 Hz) Kilitli Animasyon Motoru:** `QueryMonitorRefreshHz` (`EnumDisplaySettingsW` + `DwmGetCompositionTimingInfo`) + `WM_MOVE` monitör takibi + `D2D1_PRESENT_OPTIONS_NONE` DWM VSync güdümlü `WM_PAINT` + `QueryPerformanceCounter` kare hızından bağımsız üstel yay sönümleme (`StepApproach`) — tüm hover, anahtar kayması, kinetik kaydırma, tarama açılışı, toast ve Hızlı Tur spotlight geçişleri 60/120/144/165/240/360 Hz'de pürüzsüz çalışır, durgunlukta %0 CPU'ya iner.
+> - **Mühendislik Tezgahı Yerleşimi:** Üst başlık çubuğu (`TR/EN`, `%80–%130` ölçek, canlı Hz göstergesi, `?`), tam genişlikte üst Hedef & Komut şeridi (gömülü yol yuvası + LED kilit rozeti + Son Hedef çipleri + Canlı 1.5s & Explorer Sağ Tık anahtarları), tam genişlikte monospaced `PID`/`BELLEK`/`TÜR` sütunlu teknik işlem tablosu ve alt aksiyon rıhtımı.
 > - **Özel Direct2D Modal Diyaloglar (`themed_dialogs.{h,cpp}`):** Native `MessageBox` yerine Noir Forge temalı bilgi ve tehlike onay pencereleri.
 > - **4 Adımlı Etkileşimli Hızlı Tur (Quick Tour):** İlk açılışta ve `?` butonuyla gösterilen spotlight rehberi.
 > - **Çok Çözünürlüklü Özel İkon (`res/latch.ico`):** 16–256px 6 katmanlı PNG-in-ICO özel uygulama ikonu.

@@ -149,12 +149,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int nCmdShow) {
         }
         win.Initialize();
         win.Show(nCmdShow);
-
-        MSG msg{};
-        while (GetMessageW(&msg, nullptr, 0, 0) > 0) {
-            TranslateMessage(&msg);
-            DispatchMessageW(&msg);
-        }
+        lch::ui::Engine::Get().RunMessageLoop();
     }
 
     lch::ui::Engine::Get().Shutdown();

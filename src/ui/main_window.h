@@ -1,4 +1,4 @@
-// LATCH — main Direct2D window (Noir Forge / Amber Steel file lock inspector).
+// LATCH — main Direct2D window (Swiss Machined Tool / Precision Caliper UI with Hz-synced animations).
 #pragma once
 #include "d2d_renderer.h"
 #include "../core/i18n.h"
@@ -14,12 +14,11 @@ public:
     ~MainWindow() override;
 
     void Initialize();
-
-    // Renders an authentic Direct2D screenshot of LATCH with realistic demo lock state.
     static bool RenderDemoPreview(const std::wstring& outPngPath);
 
 protected:
     void OnPaint(Graphics& g) override;
+    bool OnAnimate(float dt) override;
     void OnMouseMove(float x, float y) override;
     void OnMouseLeave() override;
     void OnMouseDown(float x, float y, int btn) override;
@@ -31,6 +30,7 @@ protected:
     void OnFilesDropped(const std::vector<std::wstring>& files) override;
     bool OnIsInteractiveCaptionPoint(float x, float y) const override;
     void OnDeviceLost() override;
+    void OnDestroy() override;
 
 private:
     struct HitItem {
@@ -42,17 +42,19 @@ private:
 
     void PaintScene(Graphics& g, float w, float h, bool recordHits);
     void PaintTitleBar(Graphics& g, float w, bool recordHits);
-    void PaintSidebar(Graphics& g, Rect area, bool recordHits);
-    void PaintMainArea(Graphics& g, Rect area, bool recordHits);
-    void PaintDropZone(Graphics& g, Rect area, bool recordHits);
-    void PaintTargetBanner(Graphics& g, Rect area, bool recordHits);
-    void PaintProcessCards(Graphics& g, Rect area, bool recordHits);
+    void PaintCommandStrip(Graphics& g, Rect area, bool recordHits);
+    void PaintDropCanvas(Graphics& g, Rect area, bool recordHits);
+    void PaintProcessTable(Graphics& g, Rect area, bool recordHits);
+    void PaintFooterDock(Graphics& g, Rect area, bool recordHits);
     void PaintToast(Graphics& g, float w, float h);
     void PaintQuickTour(Graphics& g, float w, float h, bool recordHits);
-    void DrawPadlockMark(Graphics& g, float cx, float cy, float size, Color accent, bool openShackle);
+    void DrawLatchMark(Graphics& g, float cx, float cy, float size, Color accent, bool unlocked);
+    void DrawHardwareSwitch(Graphics& g, Rect rc, float animT, Color activeColor);
 
     void AddHit(bool record, const std::string& id, Rect rc, int index = -1, bool enabled = true);
     const HitItem* HitAt(float x, float y) const;
+    float HoverT(const std::string& id, int index = -1) const;
+    static std::string AnimKey(const std::string& id, int index);
     void TriggerAction(const std::string& id, int index);
 
     void InspectPath(const std::wstring& path, bool recordRecent = true);
@@ -72,21 +74,31 @@ private:
     std::unordered_map<std::wstring, std::unique_ptr<Image>> iconCache_;
 
     std::vector<HitItem> hits_;
-    Rect titleBarInteractiveMax_{};
     Rect listViewport_{};
     float scrollY_ = 0.0f;
+    float scrollTargetY_ = 0.0f;
     float maxScroll_ = 0.0f;
     std::string hoverId_;
     int hoverIndex_ = -1;
     std::string pressedId_;
     int pressedIndex_ = -1;
 
+    // Hz-synced smooth animation states
+    std::unordered_map<std::string, float> hoverAnims_;
+    float autoRefreshAnim_ = 1.0f;
+    float ctxAnim_ = 0.0f;
+    float scanRevealAnim_ = 1.0f;
+    float toastAnim_ = 0.0f;
+    float tourFadeAnim_ = 0.0f;
+    Rect tourSpotCur_{};
+    bool tourSpotInit_ = false;
+
     std::wstring toastText_;
-    Color toastColor_ = Color::FromHex(0xF59E0B);
+    Color toastColor_ = Color::FromHex(0xC99A49);
     ULONGLONG toastUntilTick_ = 0;
 
-    int tourStep_ = -1; // -1 = inactive, 0..3 = active
-    Rect tourDropRc_{}, tourCtxRc_{}, tourBannerRc_{}, tourScaleRc_{};
+    int tourStep_ = -1;
+    Rect tourTargetRc_{}, tourCtxRc_{}, tourTableRc_{}, tourScaleRc_{};
 };
 
 }} // namespace lch::ui

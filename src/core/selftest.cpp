@@ -171,7 +171,17 @@ int RunSelfTest(const std::wstring& reportDir) {
         if (wasInstalled) InstallContextMenu(GetSelfPath(), DetectSystemLang() == Lang::Tr);
     }
 
-    // 7. Offscreen Direct2D preview rendering test
+    // 7. Monitor Hz query & frame-rate-independent animation spring verification
+    {
+        float hz = ui::QueryMonitorRefreshHz(nullptr);
+        t.Check(hz >= 30.0f && hz <= 360.0f, "monitor_refresh_hz_valid");
+        float v60 = 0.0f, v240 = 0.0f;
+        for (int i = 0; i < 6; ++i) ui::StepApproach(v60, 1.0f, 1.0f / 60.0f, 0.06f);
+        for (int i = 0; i < 24; ++i) ui::StepApproach(v240, 1.0f, 1.0f / 240.0f, 0.06f);
+        t.Check(fabsf(v60 - v240) < 0.005f, "animation_hz_invariance_60_vs_240");
+    }
+
+    // 8. Offscreen Direct2D preview rendering test
     {
         std::wstring tmpPng = PathJoin(reportDir, L"_selftest_preview.png");
         bool rendered = ui::MainWindow::RenderDemoPreview(tmpPng);
